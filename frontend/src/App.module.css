@@ -1,0 +1,290 @@
+.resultText {
+  text-align: left;
+  line-height: 1.7;
+  font-size: 16px;
+  color: #c7d3e4;
+}
+
+.resultText strong {
+  color: #b45309; /* Bold shabdon ko highlight karne ke liye */
+  font-weight: 700;
+}
+
+.resultText ul {
+  padding-left: 20px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.resultText li {
+  margin-bottom: 8px; /* Har bullet point ke beech gap */
+}
+
+.resultText p {
+  margin-bottom: 10px;
+}
+
+/* Main Outer Layout */
+.outerShell {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  position: relative;
+}
+
+/* Left (Input) & Right (Output) Cards */
+.leftPart,
+.rightPart {
+  flex: 1 1 460px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+  border: 1px solid #f1f5f9;
+  position: relative;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.leftPart h2,
+.rightPart h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 20px;
+  color: #1e293b;
+  border-bottom: 2px solid #fef3c7;
+  padding-bottom: 10px;
+}
+
+/* Top-Right Buttons inside Input Box (Toggle & Clear) */
+.toggleButton {
+  position: absolute;
+  top: 24px;
+  right: 62px;
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggleButton:hover {
+  background-color: #fef3c7;
+}
+
+.cross {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.cross:hover {
+  background-color: #fecaca;
+}
+
+/* Textarea Styling */
+.textArea {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  resize: vertical;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #f8fafc;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.textArea:focus {
+  outline: none;
+  border-color: #d97706;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+/* Language Selection Buttons (Hindi, English, Hinglish) */
+.languageSection {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.languageSection button {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.languageSection button:hover {
+  border-color: #f59e0b;
+  color: #b45309;
+  background-color: #fffbeb;
+}
+
+/* Active Language Button Class (Optional - agar aap App.jsx mein lagayein) */
+.activeLang {
+  background-color: #fef3c7 !important;
+  border-color: #d97706 !important;
+  color: #b45309 !important;
+}
+
+/* Submit / Translate Button */
+.submitButton {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: auto;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+}
+
+.lodingDisabled {
+  background: #94a3b8 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Copy Button inside Output Box */
+.copyButton {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copyButton:hover {
+  background-color: #e2e8f0;
+}
+
+/* Loading State */
+.resultArea {
+  padding: 20px;
+  text-align: center;
+  color: #d97706;
+  font-weight: 600;
+  font-size: 15px;
+  background-color: #fffbeb;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Error Box */
+.errorBox {
+  padding: 14px 16px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Formatted Markdown Output Text */
+.resultText {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #1e293b;
+  background-color: #fffbeb;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #fde68a;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.resultText h1,
+.resultText h2,
+.resultText h3 {
+  color: #b45309;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.resultText strong {
+  color: #92400e;
+  font-weight: 700;
+}
+
+.resultText ul,
+.resultText ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.resultText li {
+  margin-bottom: 6px;
+}
+
+.resultText p {
+  margin: 0 0 10px 0;
+}
+
+/* Bottom Model Badge */
+.modelUsed {
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 8px;
+  font-weight: 500;
+}
