@@ -1,31 +1,21 @@
-.resultText {
-  text-align: left;
-  line-height: 1.7;
-  font-size: 16px;
-  color: #c7d3e4;
-}
-
-.resultText strong {
-  color: #b45309; /* Bold shabdon ko highlight karne ke liye */
-  font-weight: 700;
-}
-
-.resultText ul {
-  padding-left: 20px;
-  margin-top: 8px;
-  margin-bottom: 12px;
-}
-
-.resultText li {
-  margin-bottom: 8px; /* Har bullet point ke beech gap */
-}
-
-.resultText p {
-  margin-bottom: 10px;
-}
-
-/* Main Outer Layout */
+/* Default: Light Mode Variables */
 .outerShell {
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-accent: #fffbeb;
+  --bg-accent-hover: #fef3c7;
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #cbd5e1;
+  --border-soft: #e2e8f0;
+  --accent: #d97706;
+  --accent-text: #b45309;
+  --accent-border: #fcd34d;
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -33,24 +23,69 @@
   gap: 24px;
   max-width: 1150px;
   margin: 40px auto;
-  padding: 20px;
+  padding: 56px 20px 20px;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   position: relative;
+}
+
+/* Dark Mode Variables (jab styles.dark lagega) */
+.dark {
+  --bg-card: #1e293b;
+  --bg-subtle: #0f172a;
+  --bg-accent: #272115;
+  --bg-accent-hover: #3b2f19;
+  --text-main: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --border-soft: #334155;
+  --accent: #f59e0b;
+  --accent-text: #fbbf24;
+  --accent-border: #92400e;
+  --error-bg: #3b1717;
+  --error-text: #fca5a5;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Top-Right Light/Dark Mode Toggle Button */
+.themeToggle {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeToggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Left (Input) & Right (Output) Cards */
 .leftPart,
 .rightPart {
   flex: 1 1 460px;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
+  color: var(--text-main);
   border-radius: 16px;
   padding: 28px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
-  border: 1px solid #f1f5f9;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-soft);
   position: relative;
   text-align: left;
   display: flex;
   flex-direction: column;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .leftPart h2,
@@ -58,8 +93,8 @@
   margin-top: 0;
   margin-bottom: 18px;
   font-size: 20px;
-  color: #1e293b;
-  border-bottom: 2px solid #fef3c7;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--bg-accent-hover);
   padding-bottom: 10px;
 }
 
@@ -68,9 +103,9 @@
   position: absolute;
   top: 24px;
   right: 62px;
-  background-color: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fcd34d;
+  background-color: var(--bg-accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -80,14 +115,14 @@
 }
 
 .toggleButton:hover {
-  background-color: #fef3c7;
+  background-color: var(--bg-accent-hover);
 }
 
 .cross {
   position: absolute;
   top: 24px;
   right: 24px;
-  background-color: #fee2e2;
+  background-color: var(--error-bg);
   color: #dc2626;
   border: none;
   width: 30px;
@@ -103,7 +138,7 @@
 }
 
 .cross:hover {
-  background-color: #fecaca;
+  opacity: 0.85;
 }
 
 /* Textarea Styling */
@@ -112,23 +147,31 @@
   padding: 14px;
   font-size: 16px;
   line-height: 1.6;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   resize: vertical;
   box-sizing: border-box;
   font-family: inherit;
-  color: #0f172a;
-  background-color: #f8fafc;
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.25s ease;
 }
 
 .textArea:focus {
   outline: none;
-  border-color: #d97706;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+  border-color: var(--accent);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+}
+
+/* Dark mode fix for react-transliterate suggestion popup */
+.dark :global(ul) {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
 }
 
 /* Language Selection Buttons (Hindi, English, Hinglish) */
@@ -145,24 +188,23 @@
   font-size: 14px;
   font-weight: 600;
   border-radius: 10px;
-  border: 1.5px solid #e2e8f0;
-  background-color: #f8fafc;
-  color: #475569;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .languageSection button:hover {
-  border-color: #f59e0b;
-  color: #b45309;
-  background-color: #fffbeb;
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background-color: var(--bg-accent);
 }
 
-/* Active Language Button Class (Optional - agar aap App.jsx mein lagayein) */
 .activeLang {
-  background-color: #fef3c7 !important;
-  border-color: #d97706 !important;
-  color: #b45309 !important;
+  background-color: var(--bg-accent-hover) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-text) !important;
 }
 
 /* Submit / Translate Button */
@@ -200,9 +242,9 @@
   position: absolute;
   top: 22px;
   right: 24px;
-  background-color: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 13px;
@@ -212,17 +254,18 @@
 }
 
 .copyButton:hover {
-  background-color: #e2e8f0;
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Loading State */
 .resultArea {
   padding: 20px;
   text-align: center;
-  color: #d97706;
+  color: var(--accent-text);
   font-weight: 600;
   font-size: 15px;
-  background-color: #fffbeb;
+  background-color: var(--bg-accent);
   border-radius: 10px;
   margin-top: 10px;
 }
@@ -230,8 +273,8 @@
 /* Error Box */
 .errorBox {
   padding: 14px 16px;
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: var(--error-bg);
+  color: var(--error-text);
   border-left: 4px solid #dc2626;
   border-radius: 8px;
   font-size: 14px;
@@ -240,13 +283,14 @@
 
 /* Formatted Markdown Output Text */
 .resultText {
+  text-align: left;
   font-size: 15.5px;
   line-height: 1.75;
-  color: #1e293b;
-  background-color: #fffbeb;
+  color: var(--text-main);
+  background-color: var(--bg-accent);
   padding: 18px;
   border-radius: 12px;
-  border: 1px solid #fde68a;
+  border: 1px solid var(--accent-border);
   max-height: 420px;
   overflow-y: auto;
 }
@@ -254,25 +298,26 @@
 .resultText h1,
 .resultText h2,
 .resultText h3 {
-  color: #b45309;
+  color: var(--accent-text);
   margin-top: 12px;
   margin-bottom: 8px;
   font-size: 17px;
 }
 
 .resultText strong {
-  color: #92400e;
+  color: var(--accent-text);
   font-weight: 700;
 }
 
 .resultText ul,
 .resultText ol {
   padding-left: 20px;
-  margin: 8px 0;
+  margin-top: 8px;
+  margin-bottom: 12px;
 }
 
 .resultText li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .resultText p {
@@ -284,7 +329,7 @@
   width: 100%;
   text-align: center;
   font-size: 12.5px;
-  color: #64748b;
+  color: var(--text-muted);
   margin-top: 8px;
   font-weight: 500;
 }

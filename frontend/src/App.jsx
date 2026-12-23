@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./App.module.css";
 import { ReactTransliterate } from "react-transliterate";
 import "react-transliterate/dist/index.css";
@@ -19,6 +19,15 @@ function App() {
   {
     /*    it will actually fetch the response from the server*/
   }
+  const [darkMode, setDarkMode] = useEffect(
+    () => localStorage.getItem("theme") === "dark",
+  );
+
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    document.body.style.backgroundColor = darkMode ? "#0f172a" : "#f8fafc";
+  }, [darkMode]);
+
   const translateText = async (e) => {
     if (e) e.preventDefault();
     if (!text.trim()) {
@@ -83,7 +92,14 @@ function App() {
   };
   return (
     <>
-      <center className={styles.outerShell}>
+      <center className={`${styles.outerShell} ${darkMode ? styles.dark : ""}`}>
+        <button
+          type="button"
+          className={styles.themeToggle}
+          onClick={() => setDarkMode(!darkMode)}
+        >
+          {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+        </button>
         <div className={styles.leftPart}>
           <button
             className={styles.toggleButton}
