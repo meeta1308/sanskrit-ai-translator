@@ -19,7 +19,7 @@ function App() {
   {
     /*    it will actually fetch the response from the server*/
   }
-  const [darkMode, setDarkMode] = useEffect(
+  const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("theme") === "dark",
   );
 
