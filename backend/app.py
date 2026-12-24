@@ -140,7 +140,11 @@ print("Done")
 
 @app.route("/history", methods=["GET"])
 def get_history():
-    rows = History.query.order_by(History.id.desc()).limit(50).all()
+    rows = (
+        db.session.execute(db.select(History).order_by(History.id.desc()).limit(50))
+        .scalars()
+        .all()
+    )
     return jsonify([row.to_dict() for row in rows])
 
 
@@ -156,7 +160,7 @@ def delete_history_item(item_id):
 
 @app.route("/history", methods=["DELETE"])
 def clear_history():
-    History.query.delete()
+    db.session.execute(db.delete(History))
     db.session.commit()
     return jsonify({"message": "All history cleared"}), 200
 
