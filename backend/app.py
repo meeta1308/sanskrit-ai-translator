@@ -135,6 +135,7 @@ def translate():
 
 
 print("LOADED ROUTES:", app.url_map)
+print("Done")
 
 
 @app.route("/history", methods=["GET"])
