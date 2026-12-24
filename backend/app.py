@@ -134,6 +134,9 @@ def translate():
     )
 
 
+print("LOADED ROUTES:", app.url_map)
+
+
 @app.route("/history", methods=["GET"])
 def get_history():
     rows = History.query.order_by(History.id.desc()).limit(50).all()
