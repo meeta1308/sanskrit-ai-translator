@@ -1,14 +1,50 @@
+import os
+from flask_sqlalchemy import SQLAlchemy
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
+from datetime import datetime
 
 # load .env file secret code
 load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
+
+basedir = os.path.abspath(os.path.dirname(__file__))
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(
+    basedir, "translations.db"
+)
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
+
+
+class History(db.Model):
+    __tablename__ = "history"
+
+    id = db.Column(db.Integer, primary_key=True)
+    query = db.Column(db.Text, nullable=False)
+    target_lang = db.Column(db.String(50), nullable=False)
+    result = db.Column(db.Text, nullable=False)
+    model_used = db.Column(db.String(100))
+    created_at = db.Column(db.String(50), nullable=False)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "query": self.query,
+            "target_lang": self.target_lang,
+            "result": self.result,
+            "model_used": self.model_used,
+            "created_at": self.created_at,
+        }
+
+
+with app.app_context():
+    db.create_all()
 
 # attempts=1 lagane se agar koi model busy/429 ho toh SDK 2 minute wait nahi karega, turant agle model par jayega
 client = genai.Client(http_options={"retry_options": {"attempts": 1}})
@@ -64,7 +100,22 @@ def translate():
                     thinking_config=types.ThinkingConfig(thinking_budget=256),
                 ),
             )
-            return jsonify({"result": response.text, "model_used": model_name})
+            created_at = datetime.now().strftime("%d %b, %I:%M %p")
+            entry = History(
+                query=user_text,
+                target_lang=target_lang,
+                result=response.text,
+                model_used=model_name,
+                created_at=created_at,
+            )
+            try:
+                db.session.add(entry)
+                db.session.commit()
+            except Exception:
+                db.session.rollback()
+                raise
+
+            return jsonify(entry.to_dict())
 
         except Exception as e:
             last_error = str(e)
@@ -83,6 +134,28 @@ def translate():
     )
 
 
-# Yeh ekdam LEFT (0 indentation) par hona chahiye
+@app.route("/history", methods=["GET"])
+def get_history():
+    rows = History.query.order_by(History.id.desc()).limit(50).all()
+    return jsonify([row.to_dict() for row in rows])
+
+
+@app.route("/history/<int:item_id>", methods=["DELETE"])
+def delete_history_item(item_id):
+    item = db.session.get(History, item_id)
+    if not item:
+        return jsonify({"error": "History item not found"}), 404
+    db.session.delete(item)
+    db.session.commit()
+    return jsonify({"message": "Deleted"}), 200
+
+
+@app.route("/history", methods=["DELETE"])
+def clear_history():
+    History.query.delete()
+    db.session.commit()
+    return jsonify({"message": "All history cleared"}), 200
+
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
